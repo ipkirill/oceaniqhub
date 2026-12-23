@@ -1,0 +1,335 @@
+{
+  "version": 1,
+  "devices": [
+    {
+      "id": "return_pump",
+      "kind": "jebao_pump",
+      "label": "Возвратный насос",
+      "role": "return_pump",
+      "enabled": true,
+      "driver": "mock",
+      "notes": "",
+      "connection": {
+        "host": "192.168.1.50",
+        "port": 12416,
+        "timeout_sec": 3.0,
+        "reconnect_sec": 10.0,
+        "auto_reconnect": true,
+        "poll_interval_sec": 5.0
+      },
+      "pump": {
+        "speed_pct": 80,
+        "min_speed_pct": 20,
+        "max_speed_pct": 100,
+        "power_on": true,
+        "feed_pause": true,
+        "maintenance_off": true,
+        "emergency_off": true,
+        "power_on_boot": true,
+        "ramp_sec": 2.0
+      },
+      "wavemaker": null,
+      "doser": null,
+      "skimmer": null,
+      "heater": null,
+      "cooler": null,
+      "ato": null,
+      "lights": null
+    },
+    {
+      "id": "wavemaker",
+      "kind": "jebao_wavemaker",
+      "label": "Помпа течения",
+      "role": "wavemaker",
+      "enabled": true,
+      "driver": "mock",
+      "notes": "",
+      "connection": {
+        "host": "192.168.1.50",
+        "port": 12416,
+        "timeout_sec": 3.0,
+        "reconnect_sec": 10.0,
+        "auto_reconnect": true,
+        "poll_interval_sec": 5.0
+      },
+      "pump": null,
+      "wavemaker": {
+        "mode": "sine",
+        "speed_pct": 100,
+        "min_speed_pct": 15,
+        "max_speed_pct": 100,
+        "power_on": true,
+        "pulse_on_sec": 3.0,
+        "pulse_off_sec": 2.0,
+        "night_mode": true,
+        "night_speed_pct": 30,
+        "night_start": "22:00",
+        "night_end": "08:00",
+        "feed_pause": true,
+        "feed_pause_sec": 600,
+        "maintenance_off": true,
+        "emergency_off": true
+      },
+      "doser": null,
+      "skimmer": null,
+      "heater": null,
+      "cooler": null,
+      "ato": null,
+      "lights": null
+    },
+    {
+      "id": "doser",
+      "kind": "jebao_doser",
+      "label": "Дозатор",
+      "role": "doser",
+      "enabled": true,
+      "driver": "mock",
+      "notes": "",
+      "connection": {
+        "host": "192.168.1.50",
+        "port": 12416,
+        "timeout_sec": 3.0,
+        "reconnect_sec": 10.0,
+        "auto_reconnect": true,
+        "poll_interval_sec": 5.0
+      },
+      "pump": null,
+      "wavemaker": null,
+      "doser": {
+        "channels": [
+          {
+            "id": "alk",
+            "name": "Alkalinity",
+            "enabled": true,
+            "ml_per_day": 24.0,
+            "ml_per_minute": 1.0,
+            "dose_times": [
+              "10:00",
+              "18:00"
+            ],
+            "bottle_ml": 500.0,
+            "remaining_ml": 488.0,
+            "calibration_factor": 1.0,
+            "low_level_ml": 50.0
+          },
+          {
+            "id": "ca",
+            "name": "Calcium",
+            "enabled": true,
+            "ml_per_day": 20.0,
+            "ml_per_minute": 1.0,
+            "dose_times": [
+              "10:30",
+              "18:30"
+            ],
+            "bottle_ml": 500.0,
+            "remaining_ml": 500.0,
+            "calibration_factor": 1.0,
+            "low_level_ml": 50.0
+          },
+          {
+            "id": "mg",
+            "name": "Magnesium",
+            "enabled": true,
+            "ml_per_day": 5.0,
+            "ml_per_minute": 1.0,
+            "dose_times": [
+              "11:00"
+            ],
+            "bottle_ml": 500.0,
+            "remaining_ml": 500.0,
+            "calibration_factor": 1.0,
+            "low_level_ml": 50.0
+          }
+        ],
+        "inter_channel_delay_sec": 30.0,
+        "power_on": true,
+        "pause_on_feed": false,
+        "pause_on_maintenance": true,
+        "pause_on_emergency": true,
+        "prime_ml": 2.0
+      },
+      "skimmer": null,
+      "heater": null,
+      "cooler": null,
+      "ato": null,
+      "lights": null
+    },
+    {
+      "id": "skimmer",
+      "kind": "skimmer",
+      "label": "Скиммер",
+      "role": "skimmer",
+      "enabled": true,
+      "driver": "mock",
+      "notes": "",
+      "connection": {
+        "host": "192.168.1.50",
+        "port": 12416,
+        "timeout_sec": 3.0,
+        "reconnect_sec": 10.0,
+        "auto_reconnect": true,
+        "poll_interval_sec": 5.0
+      },
+      "pump": null,
+      "wavemaker": null,
+      "doser": null,
+      "skimmer": {
+        "power_on": true,
+        "night_off": true,
+        "night_start": "22:30",
+        "night_end": "08:00",
+        "air_valve_pct": 50,
+        "cup_clean_interval_days": 7,
+        "last_cup_clean_on": "2026-08-02",
+        "cup_level_pct": 0.0,
+        "cup_level_alarm_pct": 80.0,
+        "emergency_off": false
+      },
+      "heater": null,
+      "cooler": null,
+      "ato": null,
+      "lights": null
+    },
+    {
+      "id": "heater",
+      "kind": "heater",
+      "label": "Нагреватель",
+      "role": "heater",
+      "enabled": true,
+      "driver": "mock",
+      "notes": "",
+      "connection": {
+        "host": "192.168.1.50",
+        "port": 12416,
+        "timeout_sec": 3.0,
+        "reconnect_sec": 10.0,
+        "auto_reconnect": true,
+        "poll_interval_sec": 5.0
+      },
+      "pump": null,
+      "wavemaker": null,
+      "doser": null,
+      "skimmer": null,
+      "heater": {
+        "power_on": false,
+        "rated_watts": 200,
+        "max_on_sec": 0,
+        "failsafe_temp_c": 28.0,
+        "probe_id": "water_temp",
+        "enabled": true
+      },
+      "cooler": null,
+      "ato": null,
+      "lights": null
+    },
+    {
+      "id": "cooler",
+      "kind": "cooler",
+      "label": "Вентилятор",
+      "role": "cooler",
+      "enabled": true,
+      "driver": "mock",
+      "notes": "",
+      "connection": {
+        "host": "192.168.1.50",
+        "port": 12416,
+        "timeout_sec": 3.0,
+        "reconnect_sec": 10.0,
+        "auto_reconnect": true,
+        "poll_interval_sec": 5.0
+      },
+      "pump": null,
+      "wavemaker": null,
+      "doser": null,
+      "skimmer": null,
+      "heater": null,
+      "cooler": {
+        "power_on": false,
+        "min_run_sec": 60,
+        "fan_speed_pct": 100,
+        "enabled": true
+      },
+      "ato": null,
+      "lights": null
+    },
+    {
+      "id": "ato",
+      "kind": "ato",
+      "label": "Автодолив",
+      "role": "ato",
+      "enabled": true,
+      "driver": "mock",
+      "notes": "",
+      "connection": {
+        "host": "192.168.1.50",
+        "port": 12416,
+        "timeout_sec": 3.0,
+        "reconnect_sec": 10.0,
+        "auto_reconnect": true,
+        "poll_interval_sec": 5.0
+      },
+      "pump": null,
+      "wavemaker": null,
+      "doser": null,
+      "skimmer": null,
+      "heater": null,
+      "cooler": null,
+      "ato": {
+        "power_on": false,
+        "enabled": true,
+        "max_run_sec": 120,
+        "cooldown_sec": 60,
+        "daily_ml_limit": 2500,
+        "ml_per_minute": 120.0,
+        "reservoir_alarm_pct": 15.0,
+        "reservoir_capacity_l": 10.0,
+        "salinity_lockout": true,
+        "salinity_rise_ppt": 0.3,
+        "pause_on_feed": true,
+        "pause_on_maintenance": true,
+        "pause_on_emergency": true
+      },
+      "lights": null
+    },
+    {
+      "id": "lights",
+      "kind": "lights",
+      "label": "Свет Radion",
+      "role": "lights",
+      "enabled": true,
+      "driver": "mock",
+      "notes": "",
+      "connection": {
+        "host": "192.168.1.50",
+        "port": 12416,
+        "timeout_sec": 3.0,
+        "reconnect_sec": 10.0,
+        "auto_reconnect": true,
+        "poll_interval_sec": 5.0
+      },
+      "pump": null,
+      "wavemaker": null,
+      "doser": null,
+      "skimmer": null,
+      "heater": null,
+      "cooler": null,
+      "ato": null,
+      "lights": {
+        "power_on": true,
+        "driver": "radion_ble",
+        "model": "XR15",
+        "ble_address": "AA:BB:CC:DD:EE:01",
+        "schedule_on": "09:00",
+        "schedule_off": "21:00",
+        "intensity_pct": 55,
+        "feed_dim_pct": 20,
+        "apply_feed_dim": true,
+        "emergency_off": true,
+        "emergency_dim_pct": 0,
+        "moon_mode": false,
+        "moon_pct": 5
+      }
+    }
+  ]
+}

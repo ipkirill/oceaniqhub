@@ -1,0 +1,16 @@
+{
+  "enabled": false,
+  "host": "127.0.0.1",
+  "port": 1883,
+  "username": "",
+  "password": "",
+  "topic_prefix": "oceaniqhub",
+  "discovery_prefix": "homeassistant",
+  "sync_sensors": true,
+  "sync_actuators": true,
+  "sync_derived": true,
+  "sync_mode": true,
+  "sync_alarms": true,
+  "sync_alarm_events": true,
+  "alarm_priorities": "E,A,W,C"
+}

@@ -1,0 +1,35 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.env
+!.env.example
+frontend/node_modules/
+frontend/dist/
+.DS_Store
+*.log
+.idea/
+.vscode/
+config/tank_params.json
+config/ha.json
+media/photos/*
+!media/photos/.gitkeep
+frontend/dist-demo/
+
+# created by the hub on first run, personal to each tank
+config/*.json
+!config/ha.example.json
+!config/hardware.json
+!config/devices.example.json
+config/*.jsonl
+
+# oceaniqhub.ru itself: landing page, public demo server, hosting, working notes
+site/
+config/demo/
+backend/app/demo.py
+deploy/
+docs/SITE.md
+CLAUDE.md
+/ChatGPT Image*.png

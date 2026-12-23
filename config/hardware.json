@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "notes": "OceaniqHub Pi I/O map — BCM pin numbers. See docs/HARDWARE.md",
+  "water_temp": { "rom": "", "enabled": true },
+  "cabinet_temp": { "rom": "", "enabled": false },
+  "leak": { "pin": 17, "active_high": true, "pull_up": true, "enabled": true },
+  "float_low": { "pin": 27, "active_high": true, "pull_up": true, "enabled": true },
+  "float_high": { "pin": 22, "active_high": true, "pull_up": true, "enabled": true },
+  "ads": {
+    "enabled": true,
+    "i2c_address": 72,
+    "gain": 1.0,
+    "ph": { "channel": 0, "scale": 3.5, "offset": 0.0, "enabled": true },
+    "orp": { "channel": 1, "scale": 1000.0, "offset": 0.0, "enabled": true },
+    "conductivity": { "channel": 2, "scale": 20000.0, "offset": 0.0, "enabled": true }
+  },
+  "relays": {
+    "heater": { "pin": 5, "active_low": true, "enabled": true, "initial_off": true },
+    "cooler": { "pin": 6, "active_low": true, "enabled": true, "initial_off": true },
+    "ato": { "pin": 13, "active_low": true, "enabled": true, "initial_off": true }
+  },
+  "conductivity_to_ppt": 1520.0
+}

@@ -1,0 +1,8 @@
+# Optional deps for SENSOR_BACKEND=hardware on Raspberry Pi OS.
+# Install on the Pi only:  pip install -r backend/requirements-pi.txt
+#
+# Core hub (requirements.txt) stays lean for Mac/dev mock mode.
+
+gpiozero>=2.0.1
+adafruit-blinka>=8.0.0
+adafruit-circuitpython-ads1x15>=2.2.0
